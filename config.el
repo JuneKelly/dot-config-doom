@@ -87,6 +87,9 @@
 
 ;; ----------------------- my config ------------------------------------------
 
+;; -- Debug
+(setq garbage-collection-messages t)  ; TEMP: debugging j-stutter
+
 ;; -- keys
 (map! :leader :desc "Toggle auto-fill-mode" :n "t a" #'auto-fill-mode)
 
