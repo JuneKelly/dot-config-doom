@@ -141,3 +141,8 @@
   (setq-local fill-column 80
               +word-wrap-fill-style 'soft)
   (+word-wrap-mode +1))
+
+
+;; -- zen
+(setq +zen-mixed-pitch-modes nil   ; never switch to the variable-pitch font
+      +zen-text-scale 0.5)         ; enlarge text by ~10% (default 1.0 ≈ 20%)
