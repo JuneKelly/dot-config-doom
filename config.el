@@ -23,6 +23,8 @@
 ;;
 ;;(setq doom-font (font-spec :family "Fira Code" :size 12 :weight 'semi-light)
 ;;      doom-variable-pitch-font (font-spec :family "Fira Sans" :size 13))
+(setq doom-font (font-spec :family "Iosevka" :size 15)
+     doom-variable-pitch-font (font-spec :family "Arial" :size 15))
 ;;
 ;; If you or Emacs can't find your font, use 'M-x describe-font' to look them
 ;; up, `M-x eval-region' to execute elisp code, and 'M-x doom/reload-font' to
@@ -32,7 +34,8 @@
 ;; There are two ways to load a theme. Both assume the theme is installed and
 ;; available. You can either set `doom-theme' or manually load a theme with the
 ;; `load-theme' function. This is the default:
-(setq doom-theme 'doom-one)
+(setq catppuccin-flavor 'mocha) ;; Options: 'frappe, 'latte, 'macchiato, or 'mocha
+(setq doom-theme 'catppuccin)
 ;; Specify both a dark and light theme, like so and Doom will choose which one
 ;; to load based on your system light/dark setting:
 ;;
@@ -80,3 +83,51 @@
 ;;
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
+
+
+;; ----------------------- my config ------------------------------------------
+
+;; -- keys
+(map! :leader :desc "Toggle auto-fill-mode" :n "t a" #'auto-fill-mode)
+
+
+;; -- Window frame positioning
+(setq initial-frame-alist
+      '((top . 50) (left . 200)
+        (width . 140) (height . 56)))
+
+;; -- Scrolling behavior
+;; Keep extra lines of context when recentering with zt and so on
+(setq scroll-margin 3)  ; Number of lines to keep above/below cursor
+
+
+;; -- eglot
+(set-eglot-client! '(elixir-mode elixir-ts-mode heex-ts-mode)
+                   `(,(expand-file-name "/opt/homebrew/bin//expert") "--stdio"))
+
+;; -- symbols outline
+(use-package! symbols-outline
+  :commands (symbols-outline-show)
+  :init
+  (map! :leader
+        :desc "Show symbols outline"
+        "c S" #'symbols-outline-show)
+
+  (add-hook 'eglot-managed-mode-hook
+            (lambda ()
+              (setq-local symbols-outline-fetch-fn #'symbols-outline-lsp-fetch)))
+  :config
+  (setq symbols-outline-window-position 'left)
+  (symbols-outline-follow-mode)
+
+  ;; Evil-style keybindings for symbols-outline
+  (map! :map symbols-outline-mode-map
+        :n "RET" #'symbols-outline-visit
+        :n "j"   #'evil-next-line
+        :n "k"   #'evil-previous-line
+        :n "TAB" #'symbols-outline-toggle-node
+        :n "za"  #'symbols-outline-toggle-node
+        :n "zM"  #'symbols-outline-hide-all
+        :n "zR"  #'symbols-outline-show-all
+        :n "gr"  #'symbols-outline-refresh
+        :n "q"   #'quit-window))
