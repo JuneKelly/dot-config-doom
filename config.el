@@ -23,8 +23,8 @@
 ;;
 ;;(setq doom-font (font-spec :family "Fira Code" :size 12 :weight 'semi-light)
 ;;      doom-variable-pitch-font (font-spec :family "Fira Sans" :size 13))
-(setq doom-font (font-spec :family "Iosevka" :size 15)
-     doom-variable-pitch-font (font-spec :family "Arial" :size 15))
+(setq doom-font (font-spec :family "Iosevka" :size 16)
+     doom-variable-pitch-font (font-spec :family "Monaspace Xenon" :size 16))
 ;;
 ;; If you or Emacs can't find your font, use 'M-x describe-font' to look them
 ;; up, `M-x eval-region' to execute elisp code, and 'M-x doom/reload-font' to
@@ -94,7 +94,7 @@
 ;; -- Window frame positioning
 (setq initial-frame-alist
       '((top . 50) (left . 200)
-        (width . 140) (height . 56)))
+        (width . 140) (height . 48)))
 
 ;; -- Scrolling behavior
 ;; Keep extra lines of context when recentering with zt and so on
@@ -131,3 +131,10 @@
         :n "zR"  #'symbols-outline-show-all
         :n "gr"  #'symbols-outline-refresh
         :n "q"   #'quit-window))
+
+
+;; -- Soft wrapping in Markdown
+(add-hook! 'markdown-mode-hook
+  (setq-local fill-column 80
+              +word-wrap-fill-style 'soft)
+  (+word-wrap-mode +1))
